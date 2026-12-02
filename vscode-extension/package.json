@@ -1,0 +1,38 @@
+{
+  "name": "contextcart",
+  "displayName": "ContextCart",
+  "description": "Local-first context cart for AI sessions",
+  "version": "0.1.0",
+  "publisher": "contextcart",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:contextcart.capture"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "contextcart.capture",
+        "title": "ContextCart: Capture Item"
+      },
+      {
+        "command": "contextcart.export",
+        "title": "ContextCart: Export Bundle"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^7.0.2"
+  }
+}
