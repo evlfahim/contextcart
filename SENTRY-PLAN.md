@@ -35,3 +35,7 @@ VS Code extension: core engine lives in a framework-free TypeScript package (src
 - [x] 9. Write tests for core engine (capture, export, diff) and run them
 - [x] 10. Create VS Code extension skeleton that calls the CLI/core and registers a capture command
 - [x] 11. Write README with run instructions and plugin-wrapping guide
+- [ ] 12. Add contextcart.export to vscode-extension activationEvents
+- [ ] 13. Make src/core/storage.ts browser-safe via lazy node:fs/node:path imports to remove Vite externalization warnings
+- [ ] 14. Print a specific missing-flag error (e.g. --content or --session) in CLI add before usage
+- [ ] 15. Add a smoke test or README note verifying the web UI storage path and extension activation on older VS Code engines
