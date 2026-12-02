@@ -1,7 +1,18 @@
-import { promises as fs } from 'node:fs';
-import path from 'node:path';
 import type { Bundle, ContextItem } from './types.js';
 import { validateBundle, validateItem } from './types.js';
+
+export interface Storage {
+  addItem(item: ContextItem): Promise<ContextItem>;
+  listItems(filter?: { type?: string; tag?: string; sessionId?: string; query?: string }): Promise<ContextItem[]>;
+  getItem(id: string): Promise<ContextItem | undefined>;
+  updateItem(id: string, patch: Partial<ContextItem>): Promise<ContextItem>;
+  deleteItem(id: string): Promise<boolean>;
+  addBundle(bundle: Bundle): Promise<Bundle>;
+  listBundles(): Promise<Bundle[]>;
+  getBundle(id: string): Promise<Bundle | undefined>;
+  updateBundle(id: string, patch: Partial<Bundle>): Promise<Bundle>;
+  deleteBundle(id: string): Promise<boolean>;
+}
 
 export interface StorageData {
   items: ContextItem[];
@@ -10,11 +21,12 @@ export interface StorageData {
 
 const EMPTY: StorageData = { items: [], bundles: [] };
 
-export class JsonStorage {
+export class JsonStorage implements Storage {
   constructor(private readonly filePath: string) {}
 
   private async load(): Promise<StorageData> {
     try {
+      const { promises: fs } = await import('node:fs');
       const raw = await fs.readFile(this.filePath, 'utf8');
       const parsed = JSON.parse(raw) as Partial<StorageData>;
       return {
@@ -28,6 +40,8 @@ export class JsonStorage {
   }
 
   private async save(data: StorageData): Promise<void> {
+    const { promises: fs } = await import('node:fs');
+    const path = await import('node:path');
     await fs.mkdir(path.dirname(this.filePath), { recursive: true });
     const tmp = `${this.filePath}.tmp`;
     await fs.writeFile(tmp, JSON.stringify(data, null, 2), 'utf8');

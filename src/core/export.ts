@@ -1,5 +1,5 @@
 import type { Bundle, ContextItem } from './types.js';
-import type { JsonStorage } from './storage.js';
+import type { Storage } from './storage.js';
 
 export interface BundleExport {
   bundle: Bundle;
@@ -109,7 +109,7 @@ export function buildBundleMarkdown(bundle: Bundle, items: ContextItem[]): strin
 }
 
 export class ExportService {
-  constructor(private readonly storage: JsonStorage) {}
+  constructor(private readonly storage: Storage) {}
 
   async exportBundle(bundleId: string): Promise<BundleExport> {
     const bundle = await this.storage.getBundle(bundleId);

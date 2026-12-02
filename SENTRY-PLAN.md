@@ -29,7 +29,7 @@ VS Code extension: core engine lives in a framework-free TypeScript package (src
 - [x] 3. Implement local storage layer (JSON/SQLite) with add/list/get/delete for items and bundles
 - [x] 4. Implement capture API: add items, tag them, and assemble a bundle with provenance metadata
 - [x] 5. Implement one-click export to Markdown and JSON with bundle metadata
-- [ ] 6. Build web UI: capture panel, item list with filters/search, bundle view and export button
+- [x] 6. Build web UI: capture panel, item list with filters/search, bundle view and export button
 - [ ] 7. Add bundle diff/versioning: compare two bundles and show added/removed items
 - [ ] 8. Add CLI (contextcart add/bundle/export) wrapping the core engine
 - [ ] 9. Write tests for core engine (capture, export, diff) and run them

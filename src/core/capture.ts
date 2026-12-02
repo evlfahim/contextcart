@@ -1,7 +1,6 @@
-import { randomUUID } from 'node:crypto';
 import type { Bundle, ContextItem, ItemType, Provenance } from './types.js';
 import { validateItem } from './types.js';
-import type { JsonStorage } from './storage.js';
+import type { Storage } from './storage.js';
 
 export interface CaptureOptions {
   sessionId: string;
@@ -41,7 +40,7 @@ export interface BundleOptions {
 }
 
 export class CaptureService {
-  constructor(private readonly storage: JsonStorage) {}
+  constructor(private readonly storage: Storage) {}
 
   private provenance(opts: CaptureOptions): Provenance {
     return {
@@ -55,7 +54,7 @@ export class CaptureService {
   private async add(type: ItemType, content: string, opts: CaptureOptions, extra: Record<string, unknown>): Promise<ContextItem> {
     const now = new Date().toISOString();
     const item = {
-      id: randomUUID(),
+      id: crypto.randomUUID(),
       type,
       title: opts.title ?? content.slice(0, 80),
       content,
@@ -114,7 +113,7 @@ export class CaptureService {
     }
     const now = new Date().toISOString();
     const bundle: Bundle = {
-      id: randomUUID(),
+      id: crypto.randomUUID(),
       name: opts.name,
       ...(opts.description ? { description: opts.description } : {}),
       itemIds,
