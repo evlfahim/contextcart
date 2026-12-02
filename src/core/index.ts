@@ -9,3 +9,5 @@ export interface CoreModule {
 export function coreInfo(): CoreModule {
   return { name: 'contextcart-core' };
 }
+
+export * from './storage.js';

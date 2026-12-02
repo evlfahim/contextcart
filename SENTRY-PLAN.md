@@ -26,7 +26,7 @@ VS Code extension: core engine lives in a framework-free TypeScript package (src
 ## Steps
 - [x] 1. Scaffold TypeScript project with Vite web UI, Vitest, and a src/core package boundary
 - [x] 2. Define typed item model (file, error, prompt, decision) and bundle schema in src/core
-- [ ] 3. Implement local storage layer (JSON/SQLite) with add/list/get/delete for items and bundles
+- [x] 3. Implement local storage layer (JSON/SQLite) with add/list/get/delete for items and bundles
 - [ ] 4. Implement capture API: add items, tag them, and assemble a bundle with provenance metadata
 - [ ] 5. Implement one-click export to Markdown and JSON with bundle metadata
 - [ ] 6. Build web UI: capture panel, item list with filters/search, bundle view and export button
