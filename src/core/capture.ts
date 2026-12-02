@@ -130,3 +130,9 @@ export class CaptureService {
     return this.storage.addBundle(bundle);
   }
 }
+
+export async function bumpBundleVersion(storage: import('./storage.js').Storage, id: string): Promise<import('./types.js').Bundle> {
+  const bundle = await storage.getBundle(id);
+  if (!bundle) throw new Error(`Bundle ${id} not found`);
+  return storage.updateBundle(id, { version: bundle.version + 1, updatedAt: new Date().toISOString() });
+}

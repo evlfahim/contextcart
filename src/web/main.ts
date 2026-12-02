@@ -1,9 +1,10 @@
-import { VERSION, CaptureService, ExportService, ITEM_TYPES, type Bundle, type ContextItem, type ItemType } from '../core/index.js';
+import { VERSION, CaptureService, ExportService, DiffService, bumpBundleVersion, ITEM_TYPES, type Bundle, type ContextItem, type ItemType } from '../core/index.js';
 import { BrowserStorage } from './storage.js';
 
 const storage = new BrowserStorage();
 const capture = new CaptureService(storage);
 const exporter = new ExportService(storage);
+const differ = new DiffService(storage);
 
 const app = document.getElementById('app')!;
 
@@ -15,6 +16,8 @@ const state = {
   selectedBundleId: null as string | null,
   exportText: '',
   exportFormat: 'markdown' as 'markdown' | 'json',
+  diffBaseId: null as string | null,
+  diffText: '',
 };
 
 function esc(s: string): string {
@@ -77,14 +80,14 @@ async function render() {
         ${state.tab === 'items' ? renderItems(items) : renderBundles(bundles, selectedBundle)}
       </section>
     </div>
-    ${selectedBundle ? renderBundleView(selectedBundle) : ''}
+    ${selectedBundle ? renderBundleView(selectedBundle, bundles) : ''}
   `;
 
   bindCapture();
   bindTabs();
   bindItems(items);
   bindBundles(bundles);
-  bindBundleView(selectedBundle);
+  bindBundleView(selectedBundle, bundles);
 }
 
 function renderItems(items: ContextItem[]): string {
@@ -139,7 +142,7 @@ function renderBundles(bundles: Bundle[], selected: Bundle | null): string {
   `;
 }
 
-function renderBundleView(b: Bundle): string {
+function renderBundleView(b: Bundle, all: Bundle[]): string {
   return `
     <section class="panel export-area">
       <h2>Bundle: ${esc(b.name)}</h2>
@@ -149,6 +152,16 @@ function renderBundleView(b: Bundle): string {
         <button id="copyBtn" class="secondary">Copy</button>
       </div>
       <pre id="exportPreview">${esc(state.exportText || 'Click Export to preview.')}</pre>
+      <h3>Version diff</h3>
+      <div class="row">
+        <select id="diffBase">
+          <option value="">Compare with…</option>
+          ${all.filter((x) => x.id !== b.id).map((x) => `<option value="${x.id}" ${state.diffBaseId === x.id ? 'selected' : ''}>${esc(x.name)} (v${x.version})</option>`).join('')}
+        </select>
+        <button id="diffBtn" class="secondary">Diff</button>
+        <button id="bumpBtn" class="secondary">Bump version</button>
+      </div>
+      <pre id="diffPreview">${esc(state.diffText || 'Select a base bundle and click Diff.')}</pre>
     </section>
   `;
 }
@@ -264,7 +277,7 @@ function bindBundles(bundles: Bundle[]) {
   });
 }
 
-function bindBundleView(bundle: Bundle | null) {
+function bindBundleView(bundle: Bundle | null, all: Bundle[]) {
   if (!bundle) return;
   const md = document.getElementById('exportMd');
   const js = document.getElementById('exportJson');
@@ -279,6 +292,23 @@ function bindBundleView(bundle: Bundle | null) {
   };
   md?.addEventListener('click', () => doExport('markdown'));
   js?.addEventListener('click', () => doExport('json'));
+  const diffBtn = document.getElementById('diffBtn');
+  const diffBase = document.getElementById('diffBase') as HTMLSelectElement | null;
+  const bumpBtn = document.getElementById('bumpBtn');
+  diffBtn?.addEventListener('click', async () => {
+    const baseId = diffBase?.value;
+    if (!baseId) { toast('Select a base bundle'); return; }
+    state.diffBaseId = baseId;
+    const d = await differ.compare(baseId, bundle.id);
+    state.diffText = `Added (${d.addedCount}):\n${d.added.map((i) => `+ [${i.type}] ${i.title}`).join('\n') || '  (none)'}\n\nRemoved (${d.removedCount}):\n${d.removed.map((i) => `- [${i.type}] ${i.title}`).join('\n') || '  (none)'}\n\nUnchanged: ${d.unchangedCount}`;
+    const p = document.getElementById('diffPreview');
+    if (p) p.textContent = state.diffText;
+  });
+  bumpBtn?.addEventListener('click', async () => {
+    await bumpBundleVersion(storage, bundle.id);
+    toast('Bundle version bumped');
+    await render();
+  });
   copy?.addEventListener('click', async () => {
     if (!state.exportText) await doExport(state.exportFormat);
     await navigator.clipboard.writeText(state.exportText);

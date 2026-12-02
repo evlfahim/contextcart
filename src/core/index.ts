@@ -15,3 +15,5 @@ export * from './storage.js';
 export * from './capture.js';
 
 export * from './export.js';
+
+export * from './diff.js';
