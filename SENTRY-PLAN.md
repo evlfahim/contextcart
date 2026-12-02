@@ -38,4 +38,4 @@ VS Code extension: core engine lives in a framework-free TypeScript package (src
 - [x] 12. Add contextcart.export to vscode-extension activationEvents
 - [x] 13. Make src/core/storage.ts browser-safe via lazy node:fs/node:path imports to remove Vite externalization warnings
 - [x] 14. Print a specific missing-flag error (e.g. --content or --session) in CLI add before usage
-- [ ] 15. Add a smoke test or README note verifying the web UI storage path and extension activation on older VS Code engines
+- [x] 15. Add a smoke test or README note verifying the web UI storage path and extension activation on older VS Code engines

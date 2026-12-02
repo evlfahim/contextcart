@@ -111,6 +111,13 @@ Then press F5 in VS Code to launch an Extension Development Host. Commands:
 
 The extension expects the repo root to be open as a workspace folder (it resolves `bin/contextcart.mjs` relative to the workspace).
 
+### Smoke checks
+
+`tests/smoke.test.ts` verifies two things on every `npm test` run:
+
+- **Web UI storage path** — `BrowserStorage` round-trips an item through a mocked `localStorage` (the same `contextcart.data.v1` key the web app uses), so the browser storage path is exercised without a real browser.
+- **Extension activation** — `vscode-extension/package.json` declares an `activationEvents` entry for every contributed command (`contextcart.capture`, `contextcart.export`), so older VS Code engines (which do not auto-generate `onCommand` activation) still activate the extension. The declared engine is `^1.85.0`; the smoke test asserts the engine is present and is a 1.x range.
+
 ## Plugin-wrapping guide
 
 The core engine is framework-free TypeScript in `src/core/` with a `Storage` interface (`src/core/storage.ts`; Node-only `JsonStorage` lives in `src/core/json-storage.ts`). Any host can wrap it:
