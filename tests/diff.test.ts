@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { JsonStorage } from '../src/core/storage.js';
+import { JsonStorage } from '../src/core/json-storage.js';
 import { CaptureService, bumpBundleVersion } from '../src/core/capture.js';
 import { DiffService, diffBundles } from '../src/core/diff.js';
 

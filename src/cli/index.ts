@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { JsonStorage, CaptureService, ExportService, DiffService } from '../core/index.js';
+import { CaptureService, ExportService, DiffService } from '../core/index.js';
+import { JsonStorage } from '../core/json-storage.js';
 import type { ItemType } from '../core/index.js';
 import { ITEM_TYPES } from '../core/index.js';
 import { promises as fs } from 'node:fs';

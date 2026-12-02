@@ -15,6 +15,7 @@ A local-first context cart for AI sessions. Captures files, terminal errors, pro
 
 ```
 src/core/      framework-free TypeScript engine (types, storage, capture, export, diff)
+                  storage.ts is browser-safe (no node imports); json-storage.ts holds the Node-only JsonStorage
 src/cli/       CLI wrapper around the core engine
 src/web/       Vite web UI (browser-compatible storage)
 bin/           contextcart shim
@@ -112,7 +113,7 @@ The extension expects the repo root to be open as a workspace folder (it resolve
 
 ## Plugin-wrapping guide
 
-The core engine is framework-free TypeScript in `src/core/` with a `Storage` interface (`src/core/storage.ts`). Any host can wrap it:
+The core engine is framework-free TypeScript in `src/core/` with a `Storage` interface (`src/core/storage.ts`; Node-only `JsonStorage` lives in `src/core/json-storage.ts`). Any host can wrap it:
 
 1. Implement `Storage` (e.g. `JsonStorage` for Node, `BrowserStorage` for the web).
 2. Instantiate services: `CaptureService`, `ExportService`, `DiffService`, plus `bumpBundleVersion`.

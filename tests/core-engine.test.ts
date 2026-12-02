@@ -2,7 +2,8 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { JsonStorage, CaptureService, ExportService, DiffService, bumpBundleVersion } from '../src/core/index.js';
+import { CaptureService, ExportService, DiffService, bumpBundleVersion } from '../src/core/index.js';
+import { JsonStorage } from '../src/core/json-storage.js';
 
 let dir: string;
 let storage: JsonStorage;

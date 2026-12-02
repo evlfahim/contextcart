@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { JsonStorage } from '../src/core/index.js';
+import { JsonStorage } from '../src/core/json-storage.js';
 import type { ContextItem, Bundle } from '../src/core/index.js';
 
 let dir: string;
