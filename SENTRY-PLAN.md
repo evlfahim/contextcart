@@ -32,6 +32,6 @@ VS Code extension: core engine lives in a framework-free TypeScript package (src
 - [x] 6. Build web UI: capture panel, item list with filters/search, bundle view and export button
 - [x] 7. Add bundle diff/versioning: compare two bundles and show added/removed items
 - [x] 8. Add CLI (contextcart add/bundle/export) wrapping the core engine
-- [ ] 9. Write tests for core engine (capture, export, diff) and run them
+- [x] 9. Write tests for core engine (capture, export, diff) and run them
 - [ ] 10. Create VS Code extension skeleton that calls the CLI/core and registers a capture command
 - [ ] 11. Write README with run instructions and plugin-wrapping guide
