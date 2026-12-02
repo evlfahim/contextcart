@@ -69,24 +69,32 @@ async function main() {
       if (!type || !ITEM_TYPES.includes(type)) usage();
       const sessionId = flag(flags, 'session');
       const content = flag(flags, 'content');
-      if (!sessionId || !content) usage();
+      const missing: string[] = [];
+      if (!sessionId) missing.push('--session');
+      if (!content) missing.push('--content');
+      if (type === 'file' && !flag(flags, 'path')) missing.push('--path');
+      if (missing.length) {
+        console.error(`Error: missing required flag${missing.length > 1 ? 's' : ''}: ${missing.join(', ')}`);
+        usage();
+      }
+      const sid = sessionId!;
+      const text = content!;
       const tags = flagList(flags, 'tags');
-      const opts = { sessionId, tags, title: flag(flags, 'title'), source: flag(flags, 'source'), tool: flag(flags, 'tool') };
+      const opts = { sessionId: sid, tags, title: flag(flags, 'title'), source: flag(flags, 'source'), tool: flag(flags, 'tool') };
       let item;
       if (type === 'file') {
-        const p = flag(flags, 'path');
-        if (!p) usage();
+        const p = flag(flags, 'path')!;
         const size = flag(flags, 'size');
-        item = await capture.addFile(content, { ...opts, path: p, language: flag(flags, 'language'), sizeBytes: size ? Number(size) : undefined });
+        item = await capture.addFile(text, { ...opts, path: p, language: flag(flags, 'language'), sizeBytes: size ? Number(size) : undefined });
       } else if (type === 'error') {
-        const message = flag(flags, 'message') ?? content;
+        const message = flag(flags, 'message') ?? text;
         const exit = flag(flags, 'exit-code');
-        item = await capture.addError(content, { ...opts, message, stack: flag(flags, 'stack'), exitCode: exit ? Number(exit) : undefined });
+        item = await capture.addError(text, { ...opts, message, stack: flag(flags, 'stack'), exitCode: exit ? Number(exit) : undefined });
       } else if (type === 'prompt') {
         const role = flag(flags, 'role') as 'user' | 'assistant' | 'system' | undefined;
-        item = await capture.addPrompt(content, { ...opts, model: flag(flags, 'model'), role });
+        item = await capture.addPrompt(text, { ...opts, model: flag(flags, 'model'), role });
       } else {
-        item = await capture.addDecision(content, { ...opts, rationale: flag(flags, 'rationale'), alternatives: flagList(flags, 'alternatives') });
+        item = await capture.addDecision(text, { ...opts, rationale: flag(flags, 'rationale'), alternatives: flagList(flags, 'alternatives') });
       }
       console.log(JSON.stringify(item, null, 2));
       return;
