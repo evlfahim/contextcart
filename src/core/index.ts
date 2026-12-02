@@ -11,3 +11,5 @@ export function coreInfo(): CoreModule {
 }
 
 export * from './storage.js';
+
+export * from './capture.js';
